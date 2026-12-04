@@ -75,40 +75,75 @@
   .guarantee p{color:#d7dbe0}
   .pain{margin-top:32px}.pain p{color:var(--muted);font-size:16px}
   .guarantee p+p{margin-top:10px}.guarantee b{color:#fff}
+
+  /* Below 1024px the markup uses the same stacking order as the live page. */
+  .stage{display:flex;flex-direction:column;align-items:stretch;width:100%}
+  .stage-copy,.lower,.offer{display:contents}
+  .stage .tag{order:1;align-self:flex-start}
+  .stage h1{order:2}
+  .stage .loc{order:3}
+  .stage .demo{order:4}
+  .stage .btn{order:5}
+  .stage .fine{order:6}
+
+  @media (min-width:1024px){
+    .wrap{max-width:1200px}
+    main{align-items:flex-start;padding:20px 0 72px}
+    .stage{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1.08fr);column-gap:48px;align-items:center}
+    .stage-copy{display:flex;flex-direction:column;align-items:stretch;grid-column:1;grid-row:1;order:0;min-width:0;container-type:inline-size}
+    .stage .tag,.stage h1,.stage .loc,.stage .btn,.stage .fine{order:0}
+    .stage h1{font-size:clamp(34px,8.2cqi,48px);max-width:none}
+    .stage .demo{grid-column:2;grid-row:1;order:0;margin:0;min-width:0}
+    .stage .btn{margin-top:28px}
+    .lower{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);column-gap:24px;row-gap:22px;margin-top:56px;align-items:start}
+    .lower .pain{grid-column:1 / -1;margin-top:0;max-width:72ch}
+    .lower .stack{margin-top:0}
+    .offer{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+    .offer .guarantee{margin-top:0}
+    .offer .btn.big{width:100%}
+  }
 </style>
 </head>
 <body>
   <header><div class="wrap"><div class="mark"><span class="dot" aria-hidden="true"></span>Vegas Video Desk</div></div></header>
   <main><div class="wrap">
-    <div class="tag">Las Vegas &amp; Henderson agents</div>
-    <h1>Your listing photos, moving in 3D.</h1>
-    <p class="loc">Stop the scroll, wow your sellers, and look like the top agent in town. No shoot, no scheduling. You already have the photos.</p>
-    <figure class="demo">
-      <video class="hero" src="assets/demo.mp4" poster="assets/demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Before and after: a listing photo on the left, the same room as a 3D video on the right"></video>
-      <figcaption>Your photo in. Your 3D video out. <span>Sample made with AI-generated rooms.</span></figcaption>
-    </figure>
-    <a class="btn big" href="https://review.vegasvideodesk.com/order">Get my first video free</a>
-    <p class="fine center">First 20 Vegas agents only. No card needed.</p>
-    <section class="pain">
-      <h2>Video without the videographer</h2>
-      <p>A video shoot means booking a crew, opening the house again, and waiting days. That is a lot of hassle for one listing. We use the listing photos you already have.</p>
-    </section>
-    <section class="stack">
-      <h2>What you get with every listing</h2>
-      <ul>
-        <li><b>Vertical 3D video</b> for Reels, TikTok and Shorts</li>
-        <li><b>Wide version</b> for your MLS, YouTube and listing page</li>
-        <li><b>One free redo</b> if a shot isn't right</li>
-        <li><b>Every clip checked by a real person.</b> AI can sometimes add things that aren't really there. We check every clip against your photos and fix anything that doesn't match your home.</li>
-      </ul>
-      <p class="price">After your free video: <b>$69 per listing.</b> No contract.</p>
-    </section>
-    <section class="guarantee">
-      <h2>Love it or you don't pay</h2>
-      <p>You see your video before you pay anything. If you don't love it, you owe nothing.</p>
-    </section>
-    <a class="btn big" href="https://review.vegasvideodesk.com/order">Get my first video free</a>
-    <p class="fine center">Questions? <a class="email" href="mailto:sales@vegasvideodesk.com">sales@vegasvideodesk.com</a></p>
+    <div class="stage">
+      <div class="stage-copy">
+        <div class="tag">Las Vegas &amp; Henderson agents</div>
+        <h1>Your listing photos, moving in 3D.</h1>
+        <p class="loc">Stop the scroll, wow your sellers, and look like the top agent in town. No shoot, no scheduling. You already have the photos.</p>
+        <a class="btn big" href="https://review.vegasvideodesk.com/order">Get my first video free</a>
+        <p class="fine center">First 20 Vegas agents only. No card needed.</p>
+      </div>
+      <figure class="demo">
+        <video class="hero" src="assets/demo.mp4" poster="assets/demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Before and after: a listing photo on the left, the same room as a 3D video on the right"></video>
+        <figcaption>Your photo in. Your 3D video out. <span>Sample made with AI-generated rooms.</span></figcaption>
+      </figure>
+    </div>
+    <div class="lower">
+      <section class="pain">
+        <h2>Video without the videographer</h2>
+        <p>A video shoot means booking a crew, opening the house again, and waiting days. That is a lot of hassle for one listing. We use the listing photos you already have.</p>
+      </section>
+      <section class="stack">
+        <h2>What you get with every listing</h2>
+        <ul>
+          <li><b>Vertical 3D video</b> for Reels, TikTok and Shorts</li>
+          <li><b>Wide version</b> for your MLS, YouTube and listing page</li>
+          <li><b>One free redo</b> if a shot isn't right</li>
+          <li><b>Every clip checked by a real person.</b> AI can sometimes add things that aren't really there. We check every clip against your photos and fix anything that doesn't match your home.</li>
+        </ul>
+        <p class="price">After your free video: <b>$69 per listing.</b> No contract.</p>
+      </section>
+      <div class="offer">
+        <section class="guarantee">
+          <h2>Love it or you don't pay</h2>
+          <p>You see your video before you pay anything. If you don't love it, you owe nothing.</p>
+        </section>
+        <a class="btn big" href="https://review.vegasvideodesk.com/order">Get my first video free</a>
+        <p class="fine center">Questions? <a class="email" href="mailto:sales@vegasvideodesk.com">sales@vegasvideodesk.com</a></p>
+      </div>
+    </div>
   </div></main>
   <footer><div class="wrap">© 2026 Vegas Video Desk</div></footer>
 </body>
